@@ -2,6 +2,7 @@ global:
   title: Solo Dev Notes
   tagline: Networks, software, AI tools. A solo developer's blog.
   avatar_alt: Avatar
+  github_link: "My GitHub: github.com/mamont090671-git"
 home:
   heading: Solo Dev Notes
   intro: The page and articles are formatted with the help of a local LLM. The author has neither the energy nor the time to type the text by hand — anyone who doesn't like it can go on a pedestrian erotic journey and not read.
