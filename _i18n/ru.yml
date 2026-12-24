@@ -3,7 +3,7 @@ global:
   tagline: Сети, софт, ИИ-инструменты. Блог соло-разработчика.
   avatar_alt: Аватар
 home:
-  heading: Статьи
+  heading: Заметки соло-разработчика
 post:
   all_posts: Все статьи
   also_available: Также доступно на

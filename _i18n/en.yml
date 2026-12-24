@@ -3,7 +3,7 @@ global:
   tagline: Networks, software, AI tools. A solo developer's blog.
   avatar_alt: Avatar
 home:
-  heading: Posts
+  heading: Solo Dev Notes
 post:
   all_posts: All posts
   also_available: Also available in
