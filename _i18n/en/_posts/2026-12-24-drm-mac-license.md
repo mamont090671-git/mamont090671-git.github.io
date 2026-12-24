@@ -3,6 +3,7 @@ layout: post
 title: "If you charge for software — make sure the license doesn't break at the first fart"
 date: 2026-12-24 15:30:00 +0500
 summary: "How a MAC-address hardware ID and an unreachable license server turned a willing customer into a cracker."
+tags: ["licensing", "DRM"]
 ---
 
 *A note from a user who is ready to pay — but not for broken protection.*

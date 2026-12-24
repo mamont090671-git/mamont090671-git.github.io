@@ -26,6 +26,9 @@ a:hover { text-decoration: underline; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 13px; padding-bottom: 13px; }
 .site-title { color: var(--fg); font-weight: 700; font-size: 17px; letter-spacing: -0.01em; }
 .site-title:hover { color: var(--accent); text-decoration: none; }
+.header-right { display: flex; align-items: center; gap: 10px; }
+.nav-tags { color: var(--fg); font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+.nav-tags:hover { color: var(--accent); text-decoration: none; }
 .lang-nav { display: flex; gap: 6px; font-size: 13px; font-weight: 600; }
 .lang-nav span, .lang-nav a { padding: 3px 10px; border-radius: 999px; }
 .lang-current { color: var(--muted); border: 1px solid var(--border); }
@@ -64,7 +67,16 @@ a:hover { text-decoration: underline; }
 .post-content code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 84%;
   background: var(--card); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; }
 
+.tags-title { font-size: 30px; line-height: 1.2; letter-spacing: -0.02em; margin: 44px 0 8px; }
+.tag-group { margin: 0 0 10px; }
+.tag-name { font-size: 20px; margin: 22px 0 4px; }
+.tag-posts { list-style: none; margin: 0; padding: 0; }
+.tag-posts li { padding: 9px 0; border-bottom: 1px solid var(--border); }
+.tag-posts .meta { margin-left: 8px; }
+
 .site-footer { border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; padding: 22px 0; }
+.site-footer a { color: var(--muted); }
+.site-footer a:hover { color: var(--accent); }
 
 @media (max-width: 640px) {
   .hero { padding-top: 36px; }
@@ -78,27 +90,30 @@ a:hover { text-decoration: underline; }
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="site-title" href="{% if site.lang == site.default_lang %}{{ site.baseurl_root }}/{% else %}{{ site.baseurl_root }}/{{ site.lang }}/{% endif %}">{% t global.title %}</a>
-    <nav class="lang-nav">
-      {% for l in site.languages %}
-        {% if l == site.lang %}
-          <span class="lang-current">{{ l | upcase }}</span>
-        {% else %}
-          {% if l == site.default_lang %}
-            {% capture lu %}{{ site.baseurl_root }}{{ page.url }}{% endcapture %}
+    <div class="header-right">
+      <a class="nav-tags" href="{% if site.lang == site.default_lang %}{{ site.baseurl_root }}/tags/{% else %}{{ site.baseurl_root }}/{{ site.lang }}/tags/{% endif %}">{% t nav.tags %}</a>
+      <nav class="lang-nav">
+        {% for l in site.languages %}
+          {% if l == site.lang %}
+            <span class="lang-current">{{ l | upcase }}</span>
           {% else %}
-            {% capture lu %}{{ site.baseurl_root }}/{{ l }}{{ page.url }}{% endcapture %}
+            {% if l == site.default_lang %}
+              {% capture lu %}{{ site.baseurl_root }}{{ page.url }}{% endcapture %}
+            {% else %}
+              {% capture lu %}{{ site.baseurl_root }}/{{ l }}{{ page.url }}{% endcapture %}
+            {% endif %}
+            <a class="lang-link" href="{{ lu }}">{{ l | upcase }}</a>
           {% endif %}
-          <a class="lang-link" href="{{ lu }}">{{ l | upcase }}</a>
-        {% endif %}
-      {% endfor %}
-    </nav>
+        {% endfor %}
+      </nav>
+    </div>
   </div>
 </header>
 <main class="wrap">
 {{ content }}
 </main>
 <footer class="site-footer">
-  <div class="wrap">© {{ site.time | date: "%Y" }} {% t global.title %}</div>
+  <div class="wrap">© {{ site.time | date: "%Y" }} {% t global.title %} · <a href="https://github.com/mamont090671-git">GitHub</a></div>
 </footer>
 </body>
 </html>
