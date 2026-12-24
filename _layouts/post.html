@@ -2,10 +2,16 @@
 layout: default
 ---
 <article>
-<h1>{{ page.title | escape }}</h1>
-<p class="meta">{{ page.date | date: "%Y-%m-%d" }} · {{ page.lang_label }}</p>
-{% for p in site.posts %}{% if p.group == page.group and p.url != page.url %}
-<p class="lang-switch">🌐 <a href="{{ p.url | relative_url }}">{{ p.lang_label }}: {{ p.title | escape }}</a></p>
-{% endif %}{% endfor %}
-{{ content }}
+  <div class="post-header">
+    <h1>{{ page.title | escape }}</h1>
+    <div class="post-meta">{{ page.date | date: "%Y-%m-%d" }}</div>
+    {% for l in site.languages %}{% unless l == site.lang %}
+    {% if l == site.default_lang %}{% capture lu %}{{ site.baseurl_root }}{{ page.url }}{% endcapture %}{% else %}{% capture lu %}{{ site.baseurl_root }}/{{ l }}{{ page.url }}{% endcapture %}{% endif %}
+    <div class="lang-switch">{% t post.also_available %}: <a href="{{ lu }}">{% t langs.{{ l }} %}</a></div>
+    {% endunless %}{% endfor %}
+    <a class="back-link" href="{% if site.lang == site.default_lang %}{{ site.baseurl_root }}/{% else %}{{ site.baseurl_root }}/{{ site.lang }}/{% endif %}">&larr; {% t post.all_posts %}</a>
+  </div>
+  <div class="post-content">
+    {{ content }}
+  </div>
 </article>

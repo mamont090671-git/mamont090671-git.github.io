@@ -2,9 +2,7 @@
 layout: post
 title: "Banning the publication of AI-written software is stupid"
 date: 2026-12-24 12:00:00 +0500
-lang: en
-lang_label: EN
-group: ai-software-ban
+summary: "A solo developer's note: no team, no programming department — just ideas, AI, and the desire to publish the result."
 ---
 
 *A solo developer's note: no team, no programming department — just ideas, AI, and the desire to publish the result.*

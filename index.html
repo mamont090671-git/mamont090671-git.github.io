@@ -1,9 +1,17 @@
 ---
 layout: default
 ---
-<h1>Статьи / Posts</h1>
-<ul class="post-list">
+<section class="hero">
+  <h1>{% t home.heading %}</h1>
+  <p class="intro">{% t home.intro %}</p>
+</section>
+<ul class="cards">
 {% for post in site.posts %}
-<li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a> <span class="meta">{{ post.date | date: "%Y-%m-%d" }} · {{ post.lang_label }}</span></li>
+  <li class="card">
+    <h2><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title | escape }}</a></h2>
+    <div class="meta">{{ post.date | date: "%Y-%m-%d" }}</div>
+    {% if post.summary %}<p class="summary">{{ post.summary | escape }}</p>{% endif %}
+    <a class="more" href="{{ site.baseurl }}{{ post.url }}">{% t post.read_more %}</a>
+  </li>
 {% endfor %}
 </ul>

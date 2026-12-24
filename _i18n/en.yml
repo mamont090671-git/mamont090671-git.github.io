@@ -1,0 +1,13 @@
+global:
+  title: Solo Dev Notes
+  tagline: Networks, software, AI tools. A solo developer's blog.
+home:
+  heading: Posts
+  intro: Projects, tools, and lessons learned — in English and Russian. Switch language in the top right corner.
+post:
+  all_posts: All posts
+  also_available: Also available in
+  read_more: Read more
+langs:
+  en: English
+  ru: Русский

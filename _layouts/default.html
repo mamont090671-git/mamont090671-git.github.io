@@ -1,43 +1,102 @@
 <!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang | default: 'ru' }}">
+<html lang="{{ site.lang }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if page.title %}{{ page.title | escape }} — {{ site.title | escape }}{% else %}{{ site.title | escape }}{% endif %}</title>
-<meta name="description" content="{{ page.description | default: site.description | escape }}">
+<title>{% if page.title %}{{ page.title | escape }} · {% endif %}{% t global.title %}</title>
+<meta name="description" content="{% t global.tagline %}">
+<link rel="icon" href="data:,">
 <style>
 :root {
   color-scheme: light dark;
-  --fg: #1a1a1a; --bg: #ffffff; --muted: #57606a;
-  --accent: #0969da; --border: #d8dee4; --card: #f6f8fa;
+  --bg: #ffffff; --fg: #1f2328; --muted: #59636e;
+  --accent: #0969da; --border: #d1d9e0; --card: #f7f8fa; --card-hover: #eef1f4;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --fg: #e6edf3; --bg: #0d1117; --muted: #8b949e; --accent: #58a6ff; --border: #30363d; --card: #161b22; }
+  :root { --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --accent: #4493f8; --border: #3d444d; --card: #151b23; --card-hover: #1b2128; }
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-header { border-bottom: 1px solid var(--border); padding: 14px 20px; }
-header a { color: var(--fg); text-decoration: none; font-weight: 700; font-size: 17px; }
-main { max-width: 760px; margin: 0 auto; padding: 28px 20px 64px; }
-a { color: var(--accent); }
-h1 { line-height: 1.25; }
-h2 { margin-top: 2em; }
-.meta { color: var(--muted); font-size: 14px; }
-.post-list { list-style: none; margin: 0; padding: 0; }
-.post-list li { padding: 14px 0; border-bottom: 1px solid var(--border); }
-.post-list .meta { margin-left: 8px; }
-.lang-switch { margin: 10px 0 28px; font-size: 15px; }
-blockquote { border-left: 3px solid var(--border); margin: 0; padding: 2px 16px; color: var(--muted); }
-code { background: var(--card); padding: 2px 5px; border-radius: 4px; font-size: 90%; }
-footer { border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; padding: 18px 20px; text-align: center; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.site-header { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--border); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 13px; padding-bottom: 13px; }
+.site-title { color: var(--fg); font-weight: 700; font-size: 17px; letter-spacing: -0.01em; }
+.site-title:hover { color: var(--accent); text-decoration: none; }
+.lang-nav { display: flex; gap: 6px; font-size: 13px; font-weight: 600; }
+.lang-nav span, .lang-nav a { padding: 3px 10px; border-radius: 999px; }
+.lang-current { color: var(--muted); border: 1px solid var(--border); }
+.lang-link { border: 1px solid transparent; }
+.lang-link:hover { background: var(--card); text-decoration: none; }
+
+.hero { padding: 52px 0 6px; }
+.hero h1 { font-size: 36px; line-height: 1.12; margin: 0 0 12px; letter-spacing: -0.025em; }
+.hero .intro { color: var(--muted); font-size: 17px; margin: 0; max-width: 62ch; }
+
+.cards { list-style: none; margin: 30px 0 0; padding: 0 0 30px; display: grid; gap: 14px; }
+.card { border: 1px solid var(--border); border-radius: 12px; background: var(--card); padding: 20px 22px; }
+.card:hover { background: var(--card-hover); }
+.card h2 { margin: 0 0 4px; font-size: 20px; line-height: 1.3; letter-spacing: -0.01em; }
+.card h2 a { color: var(--fg); }
+.card h2 a:hover { color: var(--accent); text-decoration: none; }
+.card .meta { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+.card .summary { margin: 0 0 12px; }
+.card .more { font-size: 14px; font-weight: 600; }
+
+.post-header { padding: 44px 0 20px; border-bottom: 1px solid var(--border); margin-bottom: 30px; }
+.post-header h1 { font-size: 33px; line-height: 1.18; margin: 0 0 10px; letter-spacing: -0.025em; }
+.post-meta { color: var(--muted); font-size: 14px; }
+.lang-switch { margin-top: 12px; font-size: 14px; color: var(--muted); }
+.back-link { display: inline-block; margin-top: 14px; font-size: 14px; }
+
+.post-content { font-family: Georgia, "Times New Roman", Times, serif; font-size: 17.5px; line-height: 1.75; padding-bottom: 44px; }
+.post-content h2 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 22px; line-height: 1.3; letter-spacing: -0.015em; margin: 1.9em 0 0.6em; }
+.post-content p { margin: 0 0 1.15em; }
+.post-content ul { margin: 0 0 1.15em; padding-left: 1.5em; }
+.post-content li { margin-bottom: 0.45em; }
+.post-content blockquote { margin: 1.5em 0; padding: 4px 20px; border-left: 3px solid var(--accent); color: var(--muted); }
+.post-content code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 84%;
+  background: var(--card); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; }
+
+.site-footer { border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; padding: 22px 0; }
+
+@media (max-width: 640px) {
+  .hero { padding-top: 36px; }
+  .hero h1 { font-size: 28px; }
+  .post-header h1 { font-size: 26px; }
+  .post-content { font-size: 16.5px; }
+}
 </style>
 </head>
 <body>
-<header><a href="{{ '/' | relative_url }}">{{ site.title | escape }}</a></header>
-<main>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="site-title" href="{% if site.lang == site.default_lang %}{{ site.baseurl_root }}/{% else %}{{ site.baseurl_root }}/{{ site.lang }}/{% endif %}">{% t global.title %}</a>
+    <nav class="lang-nav">
+      {% for l in site.languages %}
+        {% if l == site.lang %}
+          <span class="lang-current">{{ l | upcase }}</span>
+        {% else %}
+          {% if l == site.default_lang %}
+            {% capture lu %}{{ site.baseurl_root }}{{ page.url }}{% endcapture %}
+          {% else %}
+            {% capture lu %}{{ site.baseurl_root }}/{{ l }}{{ page.url }}{% endcapture %}
+          {% endif %}
+          <a class="lang-link" href="{{ lu }}">{{ l | upcase }}</a>
+        {% endif %}
+      {% endfor %}
+    </nav>
+  </div>
+</header>
+<main class="wrap">
 {{ content }}
 </main>
-<footer>© {{ site.time | date: "%Y" }} {{ site.title | escape }} · GitHub Pages</footer>
+<footer class="site-footer">
+  <div class="wrap">© {{ site.time | date: "%Y" }} {% t global.title %}</div>
+</footer>
 </body>
 </html>
