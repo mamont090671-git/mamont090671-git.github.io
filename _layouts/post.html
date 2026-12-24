@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<article>
+<h1>{{ page.title | escape }}</h1>
+<p class="meta">{{ page.date | date: "%Y-%m-%d" }} · {{ page.lang_label }}</p>
+{% for p in site.posts %}{% if p.group == page.group and p.url != page.url %}
+<p class="lang-switch">🌐 <a href="{{ p.url | relative_url }}">{{ p.lang_label }}: {{ p.title | escape }}</a></p>
+{% endif %}{% endfor %}
+{{ content }}
+</article>

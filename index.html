@@ -1,0 +1,9 @@
+---
+layout: default
+---
+<h1>Статьи / Posts</h1>
+<ul class="post-list">
+{% for post in site.posts %}
+<li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a> <span class="meta">{{ post.date | date: "%Y-%m-%d" }} · {{ post.lang_label }}</span></li>
+{% endfor %}
+</ul>
