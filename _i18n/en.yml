@@ -4,6 +4,7 @@ global:
   avatar_alt: Avatar
 home:
   heading: Solo Dev Notes
+  intro: The page and articles are formatted with the help of a local LLM. The author has neither the energy nor the time to type the text by hand — anyone who doesn't like it can go on a pedestrian erotic journey and not read.
 post:
   all_posts: All posts
   also_available: Also available in
