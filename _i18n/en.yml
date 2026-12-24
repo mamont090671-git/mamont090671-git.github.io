@@ -4,7 +4,6 @@ global:
   avatar_alt: Avatar
 home:
   heading: Posts
-  intro: Projects, tools, and lessons learned — in English and Russian. Switch language in the top right corner.
 post:
   all_posts: All posts
   also_available: Also available in
