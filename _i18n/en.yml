@@ -1,6 +1,7 @@
 global:
   title: Solo Dev Notes
   tagline: Networks, software, AI tools. A solo developer's blog.
+  avatar_alt: Avatar
 home:
   heading: Posts
   intro: Projects, tools, and lessons learned — in English and Russian. Switch language in the top right corner.
